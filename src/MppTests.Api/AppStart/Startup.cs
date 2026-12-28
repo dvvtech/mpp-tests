@@ -111,10 +111,12 @@ namespace MppTests.Api.AppStart
 
                     // Получаем настройки прокси из конфигурации
                     var proxyConfig = _builder.Configuration.GetSection(ProxyConfig.SectionName).Get<ProxyConfig>();
+                    var aiClientConfig = _builder.Configuration.GetSection(AiClientConfig.SectionName).Get<AiClientConfig>();
 
                     logger.LogInformation("key1:" + proxyConfig.Url);
                     logger.LogInformation("key2:" + proxyConfig.Login);
                     logger.LogInformation("key3:" + proxyConfig.Password2);
+                    logger.LogInformation("key4:" + aiClientConfig.OpenAiApiKey);
 
                     var proxy = new WebProxy
                     {
