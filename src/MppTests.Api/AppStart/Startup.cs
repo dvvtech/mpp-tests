@@ -105,18 +105,10 @@ namespace MppTests.Api.AppStart
             })
                 .ConfigurePrimaryHttpMessageHandler(() =>
                 {
-                    var handler = new HttpClientHandler();
-
-                    var logger = _builder.Services.BuildServiceProvider().GetService<ILogger<Startup>>();
+                    var handler = new SocketsHttpHandler();
 
                     // Получаем настройки прокси из конфигурации
                     var proxyConfig = _builder.Configuration.GetSection(ProxyConfig.SectionName).Get<ProxyConfig>();
-                    var aiClientConfig = _builder.Configuration.GetSection(AiClientConfig.SectionName).Get<AiClientConfig>();
-
-                    logger.LogInformation("key1:" + proxyConfig.Url);
-                    logger.LogInformation("key2:" + proxyConfig.Login);
-                    logger.LogInformation("key3:" + proxyConfig.Password2);
-                    logger.LogInformation("key4:" + aiClientConfig.OpenAiApiKey);
 
                     var proxy = new WebProxy
                     {
@@ -133,6 +125,7 @@ namespace MppTests.Api.AppStart
 
                     handler.Proxy = proxy;
                     handler.UseProxy = true;
+                    handler.PooledConnectionLifetime = TimeSpan.FromMinutes(1);
 
                     return handler;
                 });
