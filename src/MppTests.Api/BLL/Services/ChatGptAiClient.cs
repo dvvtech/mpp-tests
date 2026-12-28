@@ -12,7 +12,7 @@ namespace MppTests.Api.BLL.Services
         private readonly string _apiUrl;
         private readonly ILogger<ChatGptAiClient> _logger;
 
-        private const int MaxAttempts = 2;
+        private const int MaxAttempts = 4;
 
         public ChatGptAiClient(HttpClient httpClient,
                                ILogger<ChatGptAiClient>? logger = null,
@@ -119,6 +119,7 @@ namespace MppTests.Api.BLL.Services
                 catch (Exception ex) when (IsTransient(ex) && !cancellationToken.IsCancellationRequested && attempt < MaxAttempts)
                 {
                     _logger.LogWarning(ex, "AI request attempt {Attempt} failed, retrying", attempt);
+                    await Task.Delay(TimeSpan.FromMilliseconds(500 * attempt), cancellationToken);
                 }
             }
         }

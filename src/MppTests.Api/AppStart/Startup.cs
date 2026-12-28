@@ -126,6 +126,9 @@ namespace MppTests.Api.AppStart
                     handler.Proxy = proxy;
                     handler.UseProxy = true;
                     handler.PooledConnectionLifetime = TimeSpan.FromMinutes(1);
+                    // Коннект к прокси с VM устанавливается через раз и может висеть на SYN-ретраНСмитах:
+                    // падаем за 10с и ретраимся на уровне клиента, а не ждём общий HttpClient.Timeout.
+                    handler.ConnectTimeout = TimeSpan.FromSeconds(10);
 
                     return handler;
                 });
