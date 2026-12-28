@@ -114,7 +114,7 @@ namespace MppTests.Api.AppStart
 
                     logger.LogInformation("key1:" + proxyConfig.Url);
                     logger.LogInformation("key2:" + proxyConfig.Login);
-                    logger.LogInformation("key3:" + proxyConfig.Password2);
+//                    logger.LogInformation("key3:" + proxyConfig.Password2);
 
                     var proxy = new WebProxy
                     {
