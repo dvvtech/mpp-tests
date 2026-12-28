@@ -49,7 +49,7 @@ namespace MppTests.Api.Controllers
 
                 _ = _analyticsTrackingService.TrackVisitAsync("calc", clientIp, userAgent, cancellationToken);
 
-                var analysis = await _psychologyService.AnalyzeColorPreferencesAsync(request);
+                var analysis = await _psychologyService.AnalyzeColorPreferencesAsync(request, cancellationToken);
                 return Ok(analysis);
             }
             catch (ResourceNotFoundException ex)
@@ -117,17 +117,17 @@ namespace MppTests.Api.Controllers
                 _logger.LogInformation("Client cancelled the request");
                 return StatusCode(499); // Client Closed Request
             }
-            //catch (ExternalServiceException ex) when (ex.InnerException is TaskCanceledException)
-            //{
-            //    _logger.LogError(ex, "AI service timeout or operation canceled");
+            catch (ExternalServiceException ex) when (ex.InnerException is TaskCanceledException)
+            {
+                _logger.LogError(ex, "AI service timeout");
 
-            //    return StatusCode(StatusCodes.Status504GatewayTimeout, new ProblemDetails
-            //    {
-            //        Title = "AI Service Timeout or operation canceled",
-            //        Detail = "The AI service did not respond in time",
-            //        Status = StatusCodes.Status504GatewayTimeout
-            //    });
-            //}
+                return StatusCode(StatusCodes.Status504GatewayTimeout, new ProblemDetails
+                {
+                    Title = "AI Service Timeout",
+                    Detail = "The AI service did not respond in time",
+                    Status = StatusCodes.Status504GatewayTimeout
+                });
+            }
             catch (ExternalServiceException ex)
             {
                 _logger.LogError(ex, "External ai service error");

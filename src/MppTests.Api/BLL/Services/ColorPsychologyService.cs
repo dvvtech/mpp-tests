@@ -47,7 +47,7 @@ namespace MppTests.Api.BLL.Services
             prompt.UserPrompt = _promptService.GetUserPrompt(request.Version);
             var domainEnergy = GetDominantEnergy(request);
 
-            return await SendToLlmAsync(prompt, domainEnergy);                      
+            return await SendToLlmAsync(prompt, domainEnergy, cancellationToken);
         }
 
         private async Task<PsychologicalAnalysisResponse> SendToLlmAsync(
